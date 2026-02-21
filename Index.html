@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ajiboye Johnson - My Website</title>
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* GENERAL STYLES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: #2c3e50;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            text-align: center;
+            padding: 12px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .navbar a {
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            display: inline-block;
+            transition: 0.3s;
+            border-radius: 5px;
+        }
+
+        .navbar a:hover {
+            background-color: #3498db;
+        }
+
+        .navbar a:active {
+            background-color: #2980b9;
+            transform: scale(0.95);
+        }
+
+        /* SECTIONS */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            transition: 0.5s;
+            border-radius: 15px;
+            margin: 20px auto;
+            max-width: 900px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Section Colors */
+        #home { background: linear-gradient(to bottom, #a8ff78, #78ffd6); }
+        #about { background: linear-gradient(to bottom, #ffd784, #ff8478); }
+        #contact { background: linear-gradient(to bottom, #84d4ff, #8478ff); }
+
+        h1 {
+            font-size: 40px;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+
+        p {
+            font-size: 18px;
+            margin: 15px 0;
+            color: #333;
+            max-width: 700px;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background-color: #2c3e50;
+            color: white;
+            padding: 12px 25px;
+            margin: 10px;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #3498db;
+        }
+
+        .btn:active {
+            background-color: #2980b9;
+            transform: scale(0.95);
+        }
+
+        /* IMAGES */
+        img {
+            width: 200px;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            h1 { font-size: 32px; }
+            h2 { font-size: 24px; }
+            p { font-size: 16px; margin: 10px; }
+            .btn { padding: 10px 20px; font-size: 14px; }
+            img { width: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About Me</a>
+        <a href="#contact">Contact</a>
+    </div>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <h1>Ajiboye Johnson</h1>
+        <p>Welcome to my professional website! I am learning web development step by step and building my first real, responsive website.</p>
+
+        <!-- Buttons -->
+        <div>
+            <a href="#about" class="btn">Learn About Me</a>
+            <a href="https://google.com" class="btn">Go to Google</a>
+        </div>
+
+        <!-- Click Counter -->
+        <h2>Click the Button!</h2>
+        <p>Times clicked: <span id="count">0</span></p>
+        <button id="clickMeBtn" class="btn">Click Me!</button>
+
+        <!-- Background Color Changer -->
+        <h2>Change Background Color!</h2>
+        <button id="bgBtn" class="btn">Change Color</button>
+
+        <img src="https://via.placeholder.com/200" alt="My Image">
+    </section>
+
+    <!-- ABOUT ME SECTION -->
+    <section id="about">
+        <h1>About Me</h1>
+        <p>I am learning web development step by step. My goal is to become a full-stack developer and create amazing websites that work on all devices!</p>
+        <div>
+            <a href="#home" class="btn">Back Home</a>
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+        <img src="https://via.placeholder.com/200" alt="My Image">
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h1>Contact</h1>
+        <p>You can email me at myemail@example.com or message me on WhatsApp. I would love to connect!</p>
+        <div>
+            <a href="mailto:myemail@example.com" class="btn">Email Me</a>
+            <a href="https://wa.me/1234567890" class="btn">Message Me</a>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // CLICK COUNTER
+        let count = 0;
+        const btn = document.getElementById("clickMeBtn");
+        const counter = document.getElementById("count");
+
+        btn.addEventListener("click", function() {
+            count++;
+            counter.textContent = count;
+        });
+
+        // CHANGE BACKGROUND COLOR
+        const colors = ["#a8ff78", "#78ffd6", "#ffd784", "#ff8478", "#84d4ff", "#8478ff"];
+        const bgBtn = document.getElementById("bgBtn");
+        const homeSection = document.getElementById("home");
+
+        bgBtn.addEventListener("click", function() {
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            homeSection.style.background = `linear-gradient(to bottom, ${randomColor}, #ffffff)`;
+        });
+    </script>
+
+</body>
+</html>
